@@ -262,7 +262,7 @@ class Server:
                 cursor_based_backlog = request.headers.get('X-Fetch-Since-Cursor')
                 if epoch_based_backlog:  # epoch-based backlog search
                     try:
-                        backlog_ts = int(backlog)
+                        backlog_ts = int(epoch_based_backlog)
                     except ValueError:  # Default to 0 if we can't parse the epoch
                         backlog_ts = 0
                     # If max age is specified, force the TS to minimum that age
